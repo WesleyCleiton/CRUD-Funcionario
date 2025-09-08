@@ -41,3 +41,4 @@ Este sistema foi criado com o objetivo de estudo e consolidar conceitos fundamen
 **Wesley Cleiton**  
 📧 wesleycleiton2502@hotmail.com  
 ---
+Se quiser testar, contribuir ou acompanhar a evolução do projeto, fique à vontade.
