@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
 
 namespace Funcionario
 {
@@ -9,8 +10,9 @@ namespace Funcionario
 
         public void AdicionarFuncionario()
         {
+            Console.WriteLine("### CADASTRAR FUNCIONARIO ###\n");
 
-            Console.Write("Quantos funcionarios serao cadastrados? ");//informa quantos funcioanrios serao adicionados na lista
+            Console.Write("Quantos funcionarios serão cadastrados? ");//informa quantos funcioanrios serao adicionados na lista
             int adicionarFuncionario = int.Parse(Console.ReadLine());
 
             for (int i = 1; i <= adicionarFuncionario; i++)
@@ -52,14 +54,32 @@ namespace Funcionario
 
         public void MostrarFuncionarios()
         {
+            Console.WriteLine("### LISTA ATUALIZADA DE FUNCIONARIO ###\n");
+
+            if (funcionarios.Count == 0)
+            {
+                Thread.Sleep(2000);
+                Console.WriteLine("Buscando informações ... Aguarde ...");
+                Thread.Sleep(3000);
+                Console.WriteLine("Nenhum registro encontrado");
+                return;
+            }
+
+            Thread.Sleep(2000);
+            Console.WriteLine("Buscando informações ... Aguarde ...");
+            Thread.Sleep(2000);
+
             foreach (Funcionario func in funcionarios)
             {
-                Console.WriteLine(func);
-            }
+                Thread.Sleep(2000);
+                Console.WriteLine(func);  
+            }       
         }
 
         public void AtualizarSalario()
         {
+            Console.WriteLine("### ATUALIZAR SALARIO ###\n");
+
             Console.WriteLine("Digite o ID que recebera aumento de salario: ");// busca o id do funcionario que tera aumento salarial
             int buscaPorId = int.Parse(Console.ReadLine());
 
@@ -78,6 +98,8 @@ namespace Funcionario
 
         public void DiminuirSalario()// busca o ID que terá diminuição do salario
         {
+            Console.WriteLine("### REMOVER PORCENTAGEM SALARIAL ###\n");
+
             Console.WriteLine("Digite o ID que recebera diminuiçao de salario: ");//entra com um valor inteiro referente ao ID
             int buscaPorId = int.Parse(Console.ReadLine());
 
@@ -95,6 +117,8 @@ namespace Funcionario
 
         public void RemoverPorId()//Remove um usuario por meio do ID cadastrado
         {
+            Console.WriteLine("### REMOVER FUNCIONARIO ###\n");
+
             Console.WriteLine("Digite o ID sera removido: ");
             int removerPorId = int.Parse(Console.ReadLine());
 
@@ -122,6 +146,8 @@ namespace Funcionario
 
             while (true)
             {
+                Console.WriteLine("### BUSCAR FUNCIONARIO POR SALARIO ###\n");
+
                 Console.Write("Informe o valor do salario(ou tecle 0 para sair): ");
                 double encontrarSalario = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
 
